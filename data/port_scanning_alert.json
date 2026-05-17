@@ -1,4 +1,10 @@
 {
+  "alert_id": "INC-8893-PSC",
+  "timestamp": "2026-05-17T10:42:05Z",
+  "environment": "staging",
+  "datacenter": "us-east-1",
+  "source_system": "Datadog Security",
+  "description": "Automated port scanning activity detected targeting internal load balancers.",
   "type": "port_scanning",
   "service": "network-firewall",
   "status": "security_alert",

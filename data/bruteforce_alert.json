@@ -1,4 +1,10 @@
 {
+  "alert_id": "INC-8890-BRT",
+  "timestamp": "2026-05-17T10:35:00Z",
+  "environment": "production",
+  "datacenter": "us-east-1",
+  "source_system": "AWS WAF",
+  "description": "An unusually high volume of failed authentication attempts detected on the auth-service.",
   "type": "bruteforce_attack",
   "service": "auth-service",
   "status": "under_attack",

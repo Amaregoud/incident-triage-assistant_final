@@ -1,0 +1,23 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Type checking and environments
+.mypy_cache/
+.pytest_cache/
+.venv/
+venv/
+env/
+.env
+
+
+# Output logs (optional, if you don't want reports tracked)
+# output/reports.txt
+push_to_branch.py

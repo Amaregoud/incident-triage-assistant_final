@@ -1723,3 +1723,1371 @@ DDoS Attack:
 ✅ TRIAGE PROCESS COMPLETED
 ============================================================
 
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:26:49
+Service           : auth-service
+Type              : bruteforce_attack
+Status            : under_attack
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Possible brute force attack detected
+
+✅ Suggested Actions:
+- Block suspicious IPs and enable rate limiting
+
+📘 Runbook Suggestions:
+
+Brute Force Attack:
+   • Block suspicious IP addresses
+   • Enable rate limiting
+   • Enable account lockout policies
+   • Review authentication logs
+   • Enable multi-factor authentication
+
+📋 Incident Checklist:
+[ ] Brute Force Attack
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:26:49
+Service           : api-gateway
+Type              : ddos_attack
+Status            : under_attack
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Possible DDoS attack detected
+
+✅ Suggested Actions:
+- Enable DDoS protection and traffic filtering
+
+📘 Runbook Suggestions:
+
+DDoS Attack:
+   • Enable DDoS protection
+   • Filter malicious traffic
+   • Block suspicious IP ranges
+   • Scale infrastructure temporarily
+   • Monitor traffic spikes
+
+📋 Incident Checklist:
+[ ] DDoS Attack
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:26:49
+Service           : firewall-system
+Type              : firewall_breach
+Status            : critical
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Firewall intrusion attempts detected
+
+✅ Suggested Actions:
+- Review firewall logs and block malicious traffic
+
+📘 Runbook Suggestions:
+
+Firewall Breach:
+   • Review firewall logs
+   • Block malicious traffic
+   • Verify firewall rules
+   • Isolate affected systems
+   • Alert security team
+
+📋 Incident Checklist:
+[ ] Firewall Breach
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:26:49
+Service           : network-firewall
+Type              : port_scanning
+Status            : security_alert
+Final Severity    : MEDIUM
+Escalation Level  : SEV-2
+Priority Score    : 2
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Priya
+Team              : Cloud Support Team
+Contact Email     : priya.support@company.com
+Phone             : +91-9123456780
+
+⚠ Issues Found:
+- [MEDIUM] Port scanning activity detected
+
+✅ Suggested Actions:
+- Block suspicious IP addresses
+
+📘 Runbook Suggestions:
+
+Port Scanning Activity:
+   • Block suspicious IP addresses
+   • Enable intrusion detection systems
+   • Monitor unusual network activity
+   • Review open ports
+
+📋 Incident Checklist:
+[ ] Port Scanning Activity
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:26:49
+Service           : payment-api
+Type              : system_monitoring
+Status            : degraded
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 6
+Matched Incidents : 4
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] CPU usage is critically high
+- [HIGH] Too many errors detected
+- [MEDIUM] Response time is slow
+- [MEDIUM] Memory usage is high
+
+✅ Suggested Actions:
+- Restart service or scale infrastructure
+- Check logs and API endpoints
+- Optimize database queries
+- Check memory leaks or restart service
+
+📘 Runbook Suggestions:
+
+High CPU Usage:
+   • Restart service
+   • Check running processes
+   • Scale infrastructure
+   • Analyze CPU-intensive tasks
+
+High Error Rate:
+   • Check logs
+   • Validate API endpoints
+   • Debug recent changes
+   • Verify database connectivity
+
+Slow Response:
+   • Optimize database queries
+   • Check network latency
+   • Analyze slow API endpoints
+   • Restart overloaded services
+
+High Memory Usage:
+   • Check memory leaks
+   • Restart service
+   • Analyze memory-consuming applications
+   • Increase memory resources if needed
+
+📋 Incident Checklist:
+[ ] High CPU Usage
+[ ] High Error Rate
+[ ] Slow Response
+[ ] High Memory Usage
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:26:49
+Service           : user-service
+Type              : system_monitoring
+Status            : healthy
+Final Severity    : LOW
+Escalation Level  : SEV-3
+Priority Score    : 0
+Matched Incidents : 0
+
+🛡 False Positive Detection:
+Possible False Positive Alert
+
+📞 On-Call Engineer:
+Name              : Monitoring Team
+Team              : NOC Team
+Contact Email     : noc@company.com
+Phone             : +91-9000000000
+
+⚠ Issues Found:
+No issues detected
+
+✅ Suggested Actions:
+No action needed
+
+📘 Runbook Suggestions:
+No runbook actions needed
+
+📋 Incident Checklist:
+[ ] System is healthy
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:26:49
+Service           : admin-dashboard
+Type              : unauthorized_access
+Status            : security_warning
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Unauthorized access attempts detected
+
+✅ Suggested Actions:
+- Review authentication logs and secure accounts
+
+📘 Runbook Suggestions:
+
+Unauthorized Access:
+   • Reset compromised accounts
+   • Review authentication logs
+   • Enable MFA
+   • Restrict suspicious users
+   • Audit access permissions
+
+📋 Incident Checklist:
+[ ] Unauthorized Access
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:32:47
+Service           : auth-service
+Type              : bruteforce_attack
+Status            : under_attack
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Possible brute force attack detected
+
+✅ Suggested Actions:
+- Block suspicious IPs and enable rate limiting
+
+📘 Runbook Suggestions:
+
+Brute Force Attack:
+   • Block suspicious IP addresses
+   • Enable rate limiting
+   • Enable account lockout policies
+   • Review authentication logs
+   • Enable multi-factor authentication
+
+📋 Incident Checklist:
+[ ] Brute Force Attack
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:32:47
+Service           : api-gateway
+Type              : ddos_attack
+Status            : under_attack
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Possible DDoS attack detected
+
+✅ Suggested Actions:
+- Enable DDoS protection and traffic filtering
+
+📘 Runbook Suggestions:
+
+DDoS Attack:
+   • Enable DDoS protection
+   • Filter malicious traffic
+   • Block suspicious IP ranges
+   • Scale infrastructure temporarily
+   • Monitor traffic spikes
+
+📋 Incident Checklist:
+[ ] DDoS Attack
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:32:47
+Service           : firewall-system
+Type              : firewall_breach
+Status            : critical
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Firewall intrusion attempts detected
+
+✅ Suggested Actions:
+- Review firewall logs and block malicious traffic
+
+📘 Runbook Suggestions:
+
+Firewall Breach:
+   • Review firewall logs
+   • Block malicious traffic
+   • Verify firewall rules
+   • Isolate affected systems
+   • Alert security team
+
+📋 Incident Checklist:
+[ ] Firewall Breach
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:32:47
+Service           : network-firewall
+Type              : port_scanning
+Status            : security_alert
+Final Severity    : MEDIUM
+Escalation Level  : SEV-2
+Priority Score    : 2
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Priya
+Team              : Cloud Support Team
+Contact Email     : priya.support@company.com
+Phone             : +91-9123456780
+
+⚠ Issues Found:
+- [MEDIUM] Port scanning activity detected
+
+✅ Suggested Actions:
+- Block suspicious IP addresses
+
+📘 Runbook Suggestions:
+
+Port Scanning Activity:
+   • Block suspicious IP addresses
+   • Enable intrusion detection systems
+   • Monitor unusual network activity
+   • Review open ports
+
+📋 Incident Checklist:
+[ ] Port Scanning Activity
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:32:47
+Service           : payment-api
+Type              : system_monitoring
+Status            : degraded
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 6
+Matched Incidents : 4
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] CPU usage is critically high
+- [HIGH] Too many errors detected
+- [MEDIUM] Response time is slow
+- [MEDIUM] Memory usage is high
+
+✅ Suggested Actions:
+- Restart service or scale infrastructure
+- Check logs and API endpoints
+- Optimize database queries
+- Check memory leaks or restart service
+
+📘 Runbook Suggestions:
+
+High CPU Usage:
+   • Restart service
+   • Check running processes
+   • Scale infrastructure
+   • Analyze CPU-intensive tasks
+
+High Error Rate:
+   • Check logs
+   • Validate API endpoints
+   • Debug recent changes
+   • Verify database connectivity
+
+Slow Response:
+   • Optimize database queries
+   • Check network latency
+   • Analyze slow API endpoints
+   • Restart overloaded services
+
+High Memory Usage:
+   • Check memory leaks
+   • Restart service
+   • Analyze memory-consuming applications
+   • Increase memory resources if needed
+
+📋 Incident Checklist:
+[ ] High CPU Usage
+[ ] High Error Rate
+[ ] Slow Response
+[ ] High Memory Usage
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:32:47
+Service           : user-service
+Type              : system_monitoring
+Status            : healthy
+Final Severity    : LOW
+Escalation Level  : SEV-3
+Priority Score    : 0
+Matched Incidents : 0
+
+🛡 False Positive Detection:
+Possible False Positive Alert
+
+📞 On-Call Engineer:
+Name              : Monitoring Team
+Team              : NOC Team
+Contact Email     : noc@company.com
+Phone             : +91-9000000000
+
+⚠ Issues Found:
+No issues detected
+
+✅ Suggested Actions:
+No action needed
+
+📘 Runbook Suggestions:
+No runbook actions needed
+
+📋 Incident Checklist:
+[ ] System is healthy
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:32:47
+Service           : admin-dashboard
+Type              : unauthorized_access
+Status            : security_warning
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Unauthorized access attempts detected
+
+✅ Suggested Actions:
+- Review authentication logs and secure accounts
+
+📘 Runbook Suggestions:
+
+Unauthorized Access:
+   • Reset compromised accounts
+   • Review authentication logs
+   • Enable MFA
+   • Restrict suspicious users
+   • Audit access permissions
+
+📋 Incident Checklist:
+[ ] Unauthorized Access
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:38:32
+Service           : auth-service
+Type              : bruteforce_attack
+Status            : under_attack
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Possible brute force attack detected
+
+✅ Suggested Actions:
+- Block suspicious IPs and enable rate limiting
+
+📘 Runbook Suggestions:
+
+Brute Force Attack:
+   • Block suspicious IP addresses
+   • Enable rate limiting
+   • Enable account lockout policies
+   • Review authentication logs
+   • Enable multi-factor authentication
+
+📋 Incident Checklist:
+[ ] Brute Force Attack
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:38:32
+Service           : api-gateway
+Type              : ddos_attack
+Status            : under_attack
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Possible DDoS attack detected
+
+✅ Suggested Actions:
+- Enable DDoS protection and traffic filtering
+
+📘 Runbook Suggestions:
+
+DDoS Attack:
+   • Enable DDoS protection
+   • Filter malicious traffic
+   • Block suspicious IP ranges
+   • Scale infrastructure temporarily
+   • Monitor traffic spikes
+
+📋 Incident Checklist:
+[ ] DDoS Attack
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:38:32
+Service           : firewall-system
+Type              : firewall_breach
+Status            : critical
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Firewall intrusion attempts detected
+
+✅ Suggested Actions:
+- Review firewall logs and block malicious traffic
+
+📘 Runbook Suggestions:
+
+Firewall Breach:
+   • Review firewall logs
+   • Block malicious traffic
+   • Verify firewall rules
+   • Isolate affected systems
+   • Alert security team
+
+📋 Incident Checklist:
+[ ] Firewall Breach
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:38:32
+Service           : network-firewall
+Type              : port_scanning
+Status            : security_alert
+Final Severity    : MEDIUM
+Escalation Level  : SEV-2
+Priority Score    : 2
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Priya
+Team              : Cloud Support Team
+Contact Email     : priya.support@company.com
+Phone             : +91-9123456780
+
+⚠ Issues Found:
+- [MEDIUM] Port scanning activity detected
+
+✅ Suggested Actions:
+- Block suspicious IP addresses
+
+📘 Runbook Suggestions:
+
+Port Scanning Activity:
+   • Block suspicious IP addresses
+   • Enable intrusion detection systems
+   • Monitor unusual network activity
+   • Review open ports
+
+📋 Incident Checklist:
+[ ] Port Scanning Activity
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:38:32
+Service           : payment-api
+Type              : system_monitoring
+Status            : degraded
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 6
+Matched Incidents : 4
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] CPU usage is critically high
+- [HIGH] Too many errors detected
+- [MEDIUM] Response time is slow
+- [MEDIUM] Memory usage is high
+
+✅ Suggested Actions:
+- Restart service or scale infrastructure
+- Check logs and API endpoints
+- Optimize database queries
+- Check memory leaks or restart service
+
+📘 Runbook Suggestions:
+
+High CPU Usage:
+   • Restart service
+   • Check running processes
+   • Scale infrastructure
+   • Analyze CPU-intensive tasks
+
+High Error Rate:
+   • Check logs
+   • Validate API endpoints
+   • Debug recent changes
+   • Verify database connectivity
+
+Slow Response:
+   • Optimize database queries
+   • Check network latency
+   • Analyze slow API endpoints
+   • Restart overloaded services
+
+High Memory Usage:
+   • Check memory leaks
+   • Restart service
+   • Analyze memory-consuming applications
+   • Increase memory resources if needed
+
+📋 Incident Checklist:
+[ ] High CPU Usage
+[ ] High Error Rate
+[ ] Slow Response
+[ ] High Memory Usage
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:38:32
+Service           : user-service
+Type              : system_monitoring
+Status            : healthy
+Final Severity    : LOW
+Escalation Level  : SEV-3
+Priority Score    : 0
+Matched Incidents : 0
+
+🛡 False Positive Detection:
+Possible False Positive Alert
+
+📞 On-Call Engineer:
+Name              : Monitoring Team
+Team              : NOC Team
+Contact Email     : noc@company.com
+Phone             : +91-9000000000
+
+⚠ Issues Found:
+No issues detected
+
+✅ Suggested Actions:
+No action needed
+
+📘 Runbook Suggestions:
+No runbook actions needed
+
+📋 Incident Checklist:
+[ ] System is healthy
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:38:32
+Service           : admin-dashboard
+Type              : unauthorized_access
+Status            : security_warning
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Unauthorized access attempts detected
+
+✅ Suggested Actions:
+- Review authentication logs and secure accounts
+
+📘 Runbook Suggestions:
+
+Unauthorized Access:
+   • Reset compromised accounts
+   • Review authentication logs
+   • Enable MFA
+   • Restrict suspicious users
+   • Audit access permissions
+
+📋 Incident Checklist:
+[ ] Unauthorized Access
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Time              : 2026-05-17 10:39:56
+Service           : api-gateway
+Type              : ddos_attack
+Status            : under_attack
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Possible DDoS attack detected
+
+✅ Suggested Actions:
+- Enable DDoS protection and traffic filtering
+
+📘 Runbook Suggestions:
+
+DDoS Attack:
+   • Enable DDoS protection
+   • Filter malicious traffic
+   • Block suspicious IP ranges
+   • Scale infrastructure temporarily
+   • Monitor traffic spikes
+
+📋 Incident Checklist:
+[ ] DDoS Attack
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Alert ID          : INC-8891-DDS
+Time              : 2026-05-17T10:39:15Z
+Environment       : PRODUCTION
+Source System     : Cloudflare
+Service           : api-gateway
+Type              : ddos_attack
+Status            : under_attack
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Possible DDoS attack detected
+
+✅ Suggested Actions:
+- Enable DDoS protection and traffic filtering
+
+📘 Runbook Suggestions:
+
+DDoS Attack:
+   • Enable DDoS protection
+   • Filter malicious traffic
+   • Block suspicious IP ranges
+   • Scale infrastructure temporarily
+   • Monitor traffic spikes
+
+📋 Incident Checklist:
+[ ] DDoS Attack
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Alert ID          : INC-8891-DDS
+Time              : 2026-05-17T10:39:15Z
+Environment       : PRODUCTION
+Source System     : Cloudflare
+Service           : api-gateway
+Type              : ddos_attack
+Status            : under_attack
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Possible DDoS attack detected
+
+✅ Suggested Actions:
+- Enable DDoS protection and traffic filtering
+
+📘 Runbook Suggestions:
+
+DDoS Attack:
+   • Enable DDoS protection
+   • Filter malicious traffic
+   • Block suspicious IP ranges
+   • Scale infrastructure temporarily
+   • Monitor traffic spikes
+
+📋 Incident Checklist:
+[ ] DDoS Attack
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Alert ID          : INC-8891-DDS
+Time              : 2026-05-17T10:39:15Z
+Environment       : PRODUCTION
+Source System     : Cloudflare
+Service           : api-gateway
+Type              : ddos_attack
+Status            : under_attack
+Final Severity    : HIGH
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Possible DDoS attack detected
+
+✅ Suggested Actions:
+- Enable DDoS protection and traffic filtering
+
+📘 Runbook Suggestions:
+
+DDoS Attack:
+   • Enable DDoS protection
+   • Filter malicious traffic
+   • Block suspicious IP ranges
+   • Scale infrastructure temporarily
+   • Monitor traffic spikes
+
+📋 Incident Checklist:
+[ ] DDoS Attack
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Alert ID          : INC-8891-DDS
+Time              : 2026-05-17T10:39:15Z
+Environment       : PRODUCTION
+Source System     : Cloudflare
+Service           : api-gateway
+Type              : ddos_attack
+Status            : under_attack
+Final Severity    : CRITICAL
+Risk Score        : 120
+Escalation Level  : SEV-3
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+
+📞 On-Call Engineer:
+Name              : Monitoring Team
+Team              : NOC Team
+Contact Email     : noc@company.com
+Phone             : +91-9000000000
+
+⚠ Issues Found:
+- [HIGH] DDoS attack in progress â€” 25000 req/s detected
+
+✅ Suggested Actions:
+- Enable DDoS protection and activate traffic filtering
+
+📘 Runbook Suggestions:
+
+DDoS Attack:
+
+📋 Incident Checklist:
+[ ] DDoS Attack
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Alert ID          : INC-TEST-FP
+Time              : 2026-05-17T11:41:00Z
+Environment       : DEV
+Source System     : AWS WAF
+Service           : auth-service
+Type              : bruteforce_attack
+Status            : healthy
+Final Severity    : HIGH
+Risk Score        : 0
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Possible False Positive (100%)
+Reasons:
+ - failed_login_attempts < 250.0
+ - blocked_ips > 40.0
+ - response_time < 300.0
+ - System status is healthy
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Brute force attack detected - 210 failed login attempts
+
+✅ Suggested Actions:
+- Block suspicious IPs and enable rate limiting
+
+📘 Runbook Suggestions:
+
+Brute Force Attack:
+
+📋 Incident Checklist:
+[ ] Brute Force Attack
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Alert ID          : INC-TEST-FP
+Time              : 2026-05-17T11:41:00Z
+Environment       : DEV
+Source System     : AWS WAF
+Service           : auth-service
+Type              : bruteforce_attack
+Status            : healthy
+Final Severity    : HIGH
+Risk Score        : 0
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Possible False Positive (100%)
+Reasons:
+ - failed_login_attempts < 250.0
+ - blocked_ips > 40.0
+ - response_time < 300.0
+ - System status is healthy
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Brute force attack detected - 210 failed login attempts
+
+✅ Suggested Actions:
+- Block suspicious IPs and enable rate limiting
+
+📘 Runbook Suggestions:
+
+Brute Force Attack:
+
+📋 Incident Checklist:
+[ ] Brute Force Attack
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Alert ID          : INC-TEST-FP
+Time              : 2026-05-17T11:41:00Z
+Environment       : DEV
+Source System     : AWS WAF
+Service           : auth-service
+Type              : bruteforce_attack
+Status            : healthy
+Final Severity    : LOW
+Risk Score        : 0
+Escalation Level  : NO-ESCALATION
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Possible False Positive (100%)
+Reasons:
+ - failed_login_attempts < 250.0
+ - blocked_ips > 40.0
+ - response_time < 300.0
+ - System status is healthy
+
+📞 On-Call Engineer:
+Name              : N/A
+Team              : N/A
+Contact Email     : N/A
+Phone             : N/A
+
+⚠ Issues Found:
+- [HIGH] Brute force attack detected - 210 failed login attempts
+
+✅ Suggested Actions:
+- Block suspicious IPs and enable rate limiting
+
+📘 Runbook Suggestions:
+
+Brute Force Attack:
+
+📋 Incident Checklist:
+[ ] Brute Force Attack
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+
+============================================================
+🚨 INCIDENT TRIAGE REPORT 🚨
+============================================================
+Alert ID          : INC-8890-BRT
+Time              : 2026-05-17T10:35:00Z
+Environment       : PRODUCTION
+Source System     : AWS WAF
+Service           : auth-service
+Type              : bruteforce_attack
+Status            : under_attack
+Final Severity    : HIGH
+Risk Score        : 35
+Escalation Level  : SEV-1
+Priority Score    : 1
+Matched Incidents : 1
+
+🛡 False Positive Detection:
+Valid Security Incident
+Reasons:
+ - blocked_ips > 40.0
+
+📞 On-Call Engineer:
+Name              : Ramesh
+Team              : Senior SRE Team
+Contact Email     : ramesh.sre@company.com
+Phone             : +91-9876543210
+
+⚠ Issues Found:
+- [HIGH] Brute force attack detected - 500 failed login attempts
+
+✅ Suggested Actions:
+- Block suspicious IPs and enable rate limiting
+
+📘 Runbook Suggestions:
+
+Brute Force Attack:
+
+📋 Incident Checklist:
+[ ] Brute Force Attack
+
+============================================================
+✅ TRIAGE PROCESS COMPLETED
+============================================================
+

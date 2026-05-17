@@ -1,4 +1,10 @@
 {
+  "alert_id": "INC-8891-DDS",
+  "timestamp": "2026-05-17T10:39:15Z",
+  "environment": "production",
+  "datacenter": "eu-central-1",
+  "source_system": "Cloudflare",
+  "description": "Massive spike in inbound HTTP requests exceeding standard thresholds, indicating a volumetric DDoS attack.",
   "type": "ddos_attack",
   "service": "api-gateway",
   "status": "under_attack",

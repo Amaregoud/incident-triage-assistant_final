@@ -1,0 +1,31 @@
+{
+  "engineers": [
+    {
+      "level": "SEV-1",
+      "name": "Ramesh Kumar",
+      "team": "Senior SRE Team",
+      "email": "ramesh.sre@company.com",
+      "phone": "+91-9876543210",
+      "slack": "@ramesh.kumar",
+      "oncall_hours": "24x7"
+    },
+    {
+      "level": "SEV-2",
+      "name": "Priya Sharma",
+      "team": "Cloud Support Team",
+      "email": "priya.support@company.com",
+      "phone": "+91-9123456780",
+      "slack": "@priya.sharma",
+      "oncall_hours": "06:00-22:00 IST"
+    },
+    {
+      "level": "SEV-3",
+      "name": "NOC Monitoring Team",
+      "team": "Network Operations Center",
+      "email": "noc@company.com",
+      "phone": "+91-9000000000",
+      "slack": "@noc-team",
+      "oncall_hours": "24x7"
+    }
+  ]
+}

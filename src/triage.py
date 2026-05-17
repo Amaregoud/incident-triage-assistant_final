@@ -1,18 +1,22 @@
 import json
 import os
 import sys
+import argparse
 from datetime import datetime
 from colorama import Fore, Style, init
 
+from severity import calculate_severity
 from rule_engine import load_rules, apply_rules
 from escalation import map_severity
+from false_alert import is_false_alert
 
-from engineer import (
-    get_oncall_engineer,
-    notify_oncall_engineer
-)
+from engineer import get_oncall_engineer, notify_oncall_engineer
 
 from notification import send_email_notification
+
+# Force UTF-8 encoding for standard output to avoid UnicodeEncodeError on Windows
+if sys.stdout.encoding != 'utf-8':
+    sys.stdout.reconfigure(encoding='utf-8')
 
 init(autoreset=True)
 
@@ -53,18 +57,6 @@ def calculate_priority(results):
     return score
 
 
-# ==========================================
-# FALSE POSITIVE DETECTION
-# ==========================================
-def detect_false_positive(alert, results):
-
-    if len(results) == 0:
-        return True
-
-    if alert.get("status") == "healthy":
-        return True
-
-    return False
 
 
 # ==========================================
@@ -72,7 +64,7 @@ def detect_false_positive(alert, results):
 # ==========================================
 def load_alert(file_path):
 
-    with open(file_path, 'r') as f:
+    with open(file_path, "r") as f:
         return json.load(f)
 
 
@@ -84,7 +76,10 @@ def load_runbook():
     runbook = {}
     current_section = None
 
-    with open("../runbook/runbook.md", "r") as f:
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    runbook_path = os.path.join(base_dir, "runbook", "runbook.md")
+
+    with open(runbook_path, "r") as f:
 
         for line in f:
 
@@ -92,18 +87,13 @@ def load_runbook():
 
             if line.startswith("##"):
 
-                current_section = line.replace(
-                    "##",
-                    ""
-                ).strip()
+                current_section = line.replace("##", "").strip()
 
                 runbook[current_section] = []
 
             elif line.startswith("-") and current_section:
 
-                runbook[current_section].append(
-                    line[1:].strip()
-                )
+                runbook[current_section].append(line[1:].strip())
 
     return runbook
 
@@ -113,26 +103,36 @@ def load_runbook():
 # ==========================================
 def generate_report(alert, results):
 
-    severity = get_final_severity(results)
+    dynamic_severity, risk_score = calculate_severity(alert)
 
-    escalation_level = map_severity(severity)
+    rule_severity = get_final_severity(results)
 
-    engineer = get_oncall_engineer(
-        escalation_level
-    )
+    # Take the higher severity
+    severity = dynamic_severity if dynamic_severity in ["CRITICAL", "HIGH"] else rule_severity
+
+    fp_result = is_false_alert(alert, results)
+
+    # 🚫 If false positive → override severity
+    if fp_result["is_false_alert"]:
+        severity = "LOW"
+        escalation_level = "NO-ESCALATION"
+        engineer = {
+            "name": "N/A",
+            "team": "N/A",
+            "email": "N/A",
+            "phone": "N/A"
+        }
+    else:
+        escalation_level = map_severity(severity)
+        engineer = get_oncall_engineer(escalation_level)
 
     priority = calculate_priority(results)
 
-    timestamp = datetime.now().strftime(
-        "%Y-%m-%d %H:%M:%S"
-    )
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     runbook = load_runbook()
 
-    false_positive = detect_false_positive(
-        alert,
-        results
-    )
+    fp_result = is_false_alert(alert, results)
 
     report_lines = []
 
@@ -146,11 +146,15 @@ def generate_report(alert, results):
     # ==========================================
     # INCIDENT SUMMARY
     # ==========================================
-    report_lines.append(f"Time              : {timestamp}")
+    report_lines.append(f"Alert ID          : {alert.get('alert_id', 'N/A')}")
+    report_lines.append(f"Time              : {alert.get('timestamp', timestamp)}")
+    report_lines.append(f"Environment       : {alert.get('environment', 'N/A').upper()}")
+    report_lines.append(f"Source System     : {alert.get('source_system', 'N/A')}")
     report_lines.append(f"Service           : {alert.get('service')}")
     report_lines.append(f"Type              : {alert.get('type')}")
     report_lines.append(f"Status            : {alert.get('status')}")
     report_lines.append(f"Final Severity    : {severity}")
+    report_lines.append(f"Risk Score        : {risk_score}")
     report_lines.append(f"Escalation Level  : {escalation_level}")
     report_lines.append(f"Priority Score    : {priority}")
     report_lines.append(f"Matched Incidents : {len(results)}")
@@ -160,38 +164,28 @@ def generate_report(alert, results):
     # ==========================================
     report_lines.append("\n🛡 False Positive Detection:")
 
-    if false_positive:
-
-        report_lines.append(
-            "Possible False Positive Alert"
-        )
-
+    if fp_result["is_false_alert"]:
+        report_lines.append(f"Possible False Positive ({fp_result['confidence']}%)")
     else:
+        report_lines.append("Valid Security Incident")
 
-        report_lines.append(
-            "Valid Security Incident"
-        )
+    if fp_result["reasons"]:
+        report_lines.append("Reasons:")
+        for reason in fp_result["reasons"]:
+            report_lines.append(f" - {reason}")
 
     # ==========================================
     # ON-CALL ENGINEER
     # ==========================================
     report_lines.append("\n📞 On-Call Engineer:")
 
-    report_lines.append(
-        f"Name              : {engineer['name']}"
-    )
+    report_lines.append(f"Name              : {engineer['name']}")
 
-    report_lines.append(
-        f"Team              : {engineer['team']}"
-    )
+    report_lines.append(f"Team              : {engineer['team']}")
 
-    report_lines.append(
-        f"Contact Email     : {engineer['email']}"
-    )
+    report_lines.append(f"Contact Email     : {engineer['email']}")
 
-    report_lines.append(
-        f"Phone             : {engineer['phone']}"
-    )
+    report_lines.append(f"Phone             : {engineer['phone']}")
 
     # ==========================================
     # ISSUES FOUND
@@ -202,15 +196,11 @@ def generate_report(alert, results):
 
         for r in results:
 
-            report_lines.append(
-                f"- [{r['severity']}] {r['message']}"
-            )
+            report_lines.append(f"- [{r['severity']}] {r['message']}")
 
     else:
 
-        report_lines.append(
-            "No issues detected"
-        )
+        report_lines.append("No issues detected")
 
     # ==========================================
     # SUGGESTED ACTIONS
@@ -221,22 +211,16 @@ def generate_report(alert, results):
 
         for r in results:
 
-            report_lines.append(
-                f"- {r['action']}"
-            )
+            report_lines.append(f"- {r['action']}")
 
     else:
 
-        report_lines.append(
-            "No action needed"
-        )
+        report_lines.append("No action needed")
 
     # ==========================================
     # RUNBOOK SUGGESTIONS
     # ==========================================
-    report_lines.append(
-        "\n📘 Runbook Suggestions:"
-    )
+    report_lines.append("\n📘 Runbook Suggestions:")
 
     if results:
 
@@ -246,51 +230,37 @@ def generate_report(alert, results):
 
             if title in runbook:
 
-                report_lines.append(
-                    f"\n{title}:"
-                )
+                report_lines.append(f"\n{title}:")
 
                 for step in runbook[title]:
 
-                    report_lines.append(
-                        f"   • {step}"
-                    )
+                    report_lines.append(f"   • {step}")
 
     else:
 
-        report_lines.append(
-            "No runbook actions needed"
-        )
+        report_lines.append("No runbook actions needed")
 
     # ==========================================
     # INCIDENT CHECKLIST
     # ==========================================
-    report_lines.append(
-        "\n📋 Incident Checklist:"
-    )
+    report_lines.append("\n📋 Incident Checklist:")
 
     if results:
 
         for r in results:
 
-            report_lines.append(
-                f"[ ] {r['name']}"
-            )
+            report_lines.append(f"[ ] {r['name']}")
 
     else:
 
-        report_lines.append(
-            "[ ] System is healthy"
-        )
+        report_lines.append("[ ] System is healthy")
 
     # ==========================================
     # FOOTER
     # ==========================================
     report_lines.append("\n" + "=" * 60)
 
-    report_lines.append(
-        "✅ TRIAGE PROCESS COMPLETED"
-    )
+    report_lines.append("✅ TRIAGE PROCESS COMPLETED")
 
     report_lines.append("=" * 60 + "\n")
 
@@ -301,49 +271,30 @@ def generate_report(alert, results):
 
         if "INCIDENT TRIAGE REPORT" in line:
 
-            print(
-                Fore.RED +
-                Style.BRIGHT +
-                line
-            )
+            print(Fore.RED + Style.BRIGHT + line)
 
         elif "Final Severity" in line:
 
-            if severity == "HIGH":
-
+            if severity in ["CRITICAL", "HIGH"]:
                 print(Fore.RED + line)
 
             elif severity == "MEDIUM":
-
                 print(Fore.YELLOW + line)
 
             else:
-
                 print(Fore.GREEN + line)
 
         elif "Escalation Level" in line:
 
-            print(
-                Fore.MAGENTA +
-                Style.BRIGHT +
-                line
-            )
+            print(Fore.MAGENTA + Style.BRIGHT + line)
 
         elif "False Positive" in line:
 
-            print(
-                Fore.YELLOW +
-                Style.BRIGHT +
-                line
-            )
+            print(Fore.YELLOW + Style.BRIGHT + line)
 
         elif "On-Call Engineer" in line:
 
-            print(
-                Fore.CYAN +
-                Style.BRIGHT +
-                line
-            )
+            print(Fore.CYAN + Style.BRIGHT + line)
 
         elif "Priority Score" in line:
 
@@ -351,43 +302,23 @@ def generate_report(alert, results):
 
         elif "Issues Found" in line:
 
-            print(
-                Fore.RED +
-                Style.BRIGHT +
-                line
-            )
+            print(Fore.RED + Style.BRIGHT + line)
 
         elif "Suggested Actions" in line:
 
-            print(
-                Fore.GREEN +
-                Style.BRIGHT +
-                line
-            )
+            print(Fore.GREEN + Style.BRIGHT + line)
 
         elif "Runbook Suggestions" in line:
 
-            print(
-                Fore.BLUE +
-                Style.BRIGHT +
-                line
-            )
+            print(Fore.BLUE + Style.BRIGHT + line)
 
         elif "Checklist" in line:
 
-            print(
-                Fore.CYAN +
-                Style.BRIGHT +
-                line
-            )
+            print(Fore.CYAN + Style.BRIGHT + line)
 
         elif "TRIAGE PROCESS COMPLETED" in line:
 
-            print(
-                Fore.GREEN +
-                Style.BRIGHT +
-                line
-            )
+            print(Fore.GREEN + Style.BRIGHT + line)
 
         else:
 
@@ -396,32 +327,20 @@ def generate_report(alert, results):
     # ==========================================
     # SAVE REPORT
     # ==========================================
-    with open(
-        "../output/reports.txt",
-        "a",
-        encoding="utf-8"
-    ) as f:
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    reports_path = os.path.join(base_dir, "output", "reports.txt")
+
+    with open(reports_path, "a", encoding="utf-8") as f:
 
         for line in report_lines:
 
             f.write(line + "\n")
 
-    # ==========================================
-    # EMAIL NOTIFICATION
-    # ==========================================
-    send_email_notification(
-        engineer,
-        alert,
-        escalation_level
-    )
-
-    # ==========================================
-    # NOTIFY ENGINEER
-    # ==========================================
-    notify_oncall_engineer(
-        engineer,
-        escalation_level
-    )
+    if not fp_result["is_false_alert"]:
+        send_email_notification(engineer, alert, escalation_level)
+        notify_oncall_engineer(engineer, escalation_level)
+    else:
+        print(Fore.GREEN + "\n🚫 Notification skipped (False Positive)")
 
 
 # ==========================================
@@ -447,17 +366,11 @@ def process_single_file(alert_file, rules):
 
     except FileNotFoundError:
 
-        print(
-            Fore.RED +
-            "❌ Alert file not found"
-        )
+        print(Fore.RED + "❌ Alert file not found")
 
     except Exception as e:
 
-        print(
-            Fore.RED +
-            f"❌ Error: {e}"
-        )
+        print(Fore.RED + f"❌ Error: {e}")
 
 
 # ==========================================
@@ -465,7 +378,8 @@ def process_single_file(alert_file, rules):
 # ==========================================
 def process_all_files(rules):
 
-    data_folder = "../data/"
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    data_folder = os.path.join(base_dir, "data")
 
     files = os.listdir(data_folder)
 
@@ -481,15 +395,9 @@ def process_all_files(rules):
 
         if file.endswith(".json"):
 
-            print(
-                Fore.BLUE +
-                f"\n📄 Processing: {file}"
-            )
+            print(Fore.BLUE + f"\n📄 Processing: {file}")
 
-            alert_path = os.path.join(
-                data_folder,
-                file
-            )
+            alert_path = os.path.join(data_folder, file)
 
             try:
 
@@ -501,10 +409,7 @@ def process_all_files(rules):
 
             except Exception as e:
 
-                print(
-                    Fore.RED +
-                    f"❌ Error processing {file}"
-                )
+                print(Fore.RED + f"❌ Error processing {file}")
 
                 print(f"Reason: {e}")
 
@@ -514,45 +419,29 @@ def process_all_files(rules):
 # ==========================================
 def main():
 
-    rules = load_rules(
-        "../rules/rules.json"
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    rules_path = os.path.join(base_dir, "rules", "rules.json")
+    rules = load_rules(rules_path)
+
+    parser = argparse.ArgumentParser(
+        description="Incident Triage Assistant: Analyze system alerts and classify severity."
+    )
+    parser.add_argument(
+        "alert_file",
+        nargs="?",
+        help="Path to a specific alert JSON file, or 'all' to process all files in the data directory",
     )
 
-    if len(sys.argv) < 2:
+    args = parser.parse_args()
 
-        print(
-            Fore.RED +
-            "❌ Please provide input"
-        )
-
-        print("\nUsage:")
-
-        print("\n1️⃣ Run single alert:")
-
-        print(
-            "python triage.py ../data/ddos_attack.json"
-        )
-
-        print("\n2️⃣ Run all alerts:")
-
-        print(
-            "python triage.py all"
-        )
-
+    if not args.alert_file:
+        parser.print_help()
         return
 
-    user_input = sys.argv[1]
-
-    if user_input.lower() == "all":
-
+    if args.alert_file.lower() == "all":
         process_all_files(rules)
-
     else:
-
-        process_single_file(
-            user_input,
-            rules
-        )
+        process_single_file(args.alert_file, rules)
 
 
 # ==========================================
@@ -561,3 +450,6 @@ def main():
 if __name__ == "__main__":
 
     main()
+
+
+

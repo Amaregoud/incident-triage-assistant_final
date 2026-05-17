@@ -1,4 +1,10 @@
 {
+  "alert_id": "INC-8894-SYS",
+  "timestamp": "2026-05-17T10:43:10Z",
+  "environment": "production",
+  "datacenter": "ap-south-1",
+  "source_system": "Prometheus",
+  "description": "Payment API nodes are experiencing resource exhaustion and elevated error rates.",
   "type": "system_monitoring",
   "service": "payment-api",
   "cpu_usage": 92,

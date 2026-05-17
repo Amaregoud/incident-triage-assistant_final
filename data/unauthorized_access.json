@@ -1,4 +1,10 @@
 {
+  "alert_id": "INC-8896-UNA",
+  "timestamp": "2026-05-17T10:48:33Z",
+  "environment": "production",
+  "datacenter": "us-east-2",
+  "source_system": "Splunk SIEM",
+  "description": "Repeated unauthorized access attempts flagged on the admin dashboard route.",
   "type": "unauthorized_access",
   "service": "admin-dashboard",
   "status": "security_warning",

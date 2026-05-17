@@ -1,4 +1,10 @@
 {
+  "alert_id": "INC-8895-SYS",
+  "timestamp": "2026-05-17T10:45:00Z",
+  "environment": "production",
+  "datacenter": "ap-south-1",
+  "source_system": "Prometheus",
+  "description": "Routine health check for user-service. System operating normally.",
   "type": "system_monitoring",
   "service": "user-service",
   "cpu_usage": 40,

@@ -1,4 +1,10 @@
 {
+  "alert_id": "INC-8892-FWB",
+  "timestamp": "2026-05-17T10:41:22Z",
+  "environment": "production",
+  "datacenter": "us-west-2",
+  "source_system": "Palo Alto Networks",
+  "description": "Multiple intrusion attempts bypassed edge firewall rules on critical subnets.",
   "type": "firewall_breach",
   "service": "firewall-system",
   "status": "critical",

@@ -1,0 +1,10 @@
+{
+  "rules": [
+    { "field": "requests_per_second", "operator": ">", "value": 10000, "weight": 30 },
+    { "field": "requests_per_second", "operator": ">", "value": 5000, "weight": 20 },
+    { "field": "network_latency", "operator": ">", "value": 1000, "weight": 20 },
+    { "field": "packet_loss", "operator": ">", "value": 20, "weight": 15 },
+    { "field": "status", "operator": "==", "value": "under_attack", "weight": 25 },
+    { "field": "environment", "operator": "==", "value": "production", "weight": 10 }
+  ]
+}

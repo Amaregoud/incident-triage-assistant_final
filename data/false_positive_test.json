@@ -1,0 +1,14 @@
+{
+  "alert_id": "INC-TEST-FP",
+  "timestamp": "2026-05-17T11:41:00Z",
+  "environment": "dev",
+  "datacenter": "us-east-1",
+  "source_system": "AWS WAF",
+  "description": "Routine security scan or automated test in development environment.",
+  "type": "bruteforce_attack",
+  "service": "auth-service",
+  "status": "healthy",
+  "failed_login_attempts": 210,
+  "blocked_ips": 45,
+  "response_time": 150
+}
