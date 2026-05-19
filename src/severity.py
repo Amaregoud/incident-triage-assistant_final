@@ -1,5 +1,4 @@
-from risk_engine import calculate_risk_score
-
+from src.risk_engine import calculate_risk_score
 
 def calculate_severity(alert):
 

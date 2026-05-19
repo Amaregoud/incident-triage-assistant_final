@@ -43,5 +43,5 @@ def calculate_risk_score(alert):
 
         if evaluate_condition(alert_value, operator, value):
             score += weight
-
-    return score
+    # Cap the score at 100 to keep risk within UI bounds
+    return min(score, 100)

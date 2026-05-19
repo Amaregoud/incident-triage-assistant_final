@@ -228,7 +228,7 @@ def pill(sev: str) -> str:
     return f'<span class="pill {cls.get(sev, "pill-low")}">{sev}</span>'
 
 
-SEV_COLOR = {"HIGH": "#ef4444", "MEDIUM": "#eab308", "LOW": "#22c55e"}
+SEV_COLOR = {"CRITICAL": "#b91c1c", "HIGH": "#ef4444", "MEDIUM": "#eab308", "LOW": "#22c55e"}
 
 SAMPLE = json.dumps({
     "alert_id": "INC-8891-DDS", "timestamp": "2026-05-17T10:39:15Z",
@@ -264,11 +264,13 @@ with c1:
     st.markdown("<div style='padding-top:8px;font-size:0.78rem;color:#3f3f46;'>Quick load</div>",
                 unsafe_allow_html=True)
 with c2:
+    # Use session_state-backed select + explicit load button to avoid
+    # selection inconsistencies across reruns
     choice = st.selectbox("x", list(DATA_FILES.keys()),
                           index=None, placeholder="Choose a sample file…",
-                          label_visibility="collapsed")
+                          label_visibility="collapsed", key="quick_choice")
 with c3:
-    load_clicked = st.button("Load →", use_container_width=True)
+    load_clicked = st.button("Load →", use_container_width=True, key="quick_load")
 
 if "alert_json" not in st.session_state:
     st.session_state.alert_json = SAMPLE
@@ -279,10 +281,16 @@ if "analyzed" not in st.session_state:
 if "triage_result" not in st.session_state:
     st.session_state.triage_result = None
 
-if load_clicked and choice:
-    with open(DATA_FILES[choice]) as f:
-        st.session_state.alert_json = json.dumps(json.load(f), indent=2)
-    st.session_state.analyzed = False
+if load_clicked:
+    # read the choice from session_state to ensure we use the current selection
+    sel = st.session_state.get("quick_choice")
+    if sel and sel in DATA_FILES:
+        try:
+            with open(DATA_FILES[sel]) as f:
+                st.session_state.alert_json = json.dumps(json.load(f), indent=2)
+            st.session_state.analyzed = False
+        except Exception as e:
+            st.error(f"Failed to load sample: {e}")
 
 # ── JSON input ─────────────────────────────────────────────
 st.markdown("<div style='height:6px'></div>", unsafe_allow_html=True)
